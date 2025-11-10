@@ -1,0 +1,154 @@
+/* MobileNavBar.css */
+
+/* --- MOBILE NAV WRAPPER (Optional, useful if you need to position the burger button differently) --- */
+.mobile-nav-wrapper {
+  /* This wrapper helps contain the burger button for mobile layout */
+  display: flex;
+  justify-content: flex-end; /* Align burger button to the right */
+  align-items: center;
+  width: 100%;
+  /* padding: 1rem; Adjust padding as needed for your mobile header */
+  box-sizing: border-box; /* Include padding in width */
+  z-index: 100001; /* Ensure this wrapper is above other content but below sidebar */
+}
+
+/* --- BURGER BUTTON --- */
+.navbar-burger-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 10001; /* Ensure button is above all overlays and sidebar */
+  position: relative; /* Needed for z-index to apply */
+}
+
+.navbar-burger-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* --- X CLOSE BUTTON --- */
+.mobile-close-button {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  z-index: 10002; /* Above everything else in the sidebar */
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease-in-out;
+}
+
+.mobile-close-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FF5B00;
+  transform: scale(1.1);
+}
+
+.mobile-close-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* --- MOBILE SIDEBAR ANIMATION & STYLING --- */
+.mobile-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0; /* Changed from right:0 to left:0 for full-width overlay behavior */
+  width: 100%; /* Occupy full width for overlay effect */
+  height: 100vh; /* Use regular viewport height */
+  min-height: 100dvh; /* Ensure it's at least full viewport height */
+  max-height: none; /* Remove any height restrictions */
+  background: rgba(0, 0, 0, 0.95); /* Darker background for a full overlay */
+  backdrop-filter: blur(20px); /* Stronger blur for a more immersive effect */
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 10000; /* Stack above the header */
+  box-shadow: none; /* No shadow needed for a full overlay */
+  padding: 4rem 1.5rem; /* Ample padding from the top and sides */
+  overflow-y: auto; /* Enable vertical scrolling if content overflows */
+  display: flex; /* Use flexbox to center content */
+  flex-direction: column;
+  align-items: center; /* Center horizontally */
+  justify-content: center; /* Center vertically */
+
+  /* Initial state (closed) */
+  opacity: 0; /* Fully transparent */
+  pointer-events: none; /* Prevents interaction when hidden */
+  visibility: hidden; /* Hide without removing from layout, allows transitions */
+  transition: opacity 0.4s ease-in-out, visibility 0s linear 0.4s; /* Transition opacity, then hide after transition */
+}
+
+/* State when the mobile menu is open */
+.mobile-sidebar.open {
+  opacity: 1; /* Fully visible */
+  pointer-events: auto; /* Allow interaction */
+  visibility: visible; /* Make visible */
+  transition: opacity 0.4s ease-in-out; /* Only opacity transition when opening */
+}
+
+/* --- PREVENT BODY SCROLL WHEN MOBILE MENU IS OPEN --- */
+body.mobile-menu-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- MOBILE MENU OVERLAY (This is now part of the sidebar's full-screen effect) --- */
+/* If you still want a distinct overlay behind a *smaller* sliding sidebar, re-add this */
+/*
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.mobile-nav-wrapper.mobile-menu-open .mobile-menu-overlay {
+  opacity: 1;
+}
+*/
+
+/* --- MOBILE NAVIGATION LIST STYLING --- */
+.navbar-list-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem; /* Space between menu items */
+  list-style: none;
+  padding: 0;
+  margin: 0; /* Remove default margin from ul */
+  width: fit-content; /* Ensure list itself doesn't stretch */
+}
+
+.navbar-list-mobile .navbar-list-item {
+  /* Specific styling for list items if needed */
+}
+
+.navbar-list-mobile a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.25rem; /* Larger font size for better readability on mobile */
+  font-family: Armstrong;
+  font-weight: 400;
+  transition: color 0.2s ease-in-out;
+}
+
+.navbar-list-mobile a:hover {
+  color: #FF5B00;
+}
+
+.navbar-list-mobile .navbar-active {
+  color: #FF5B00;
+  font-weight: bold;
+}
